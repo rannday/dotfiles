@@ -1,4 +1,4 @@
-model = "gpt-6.1-terra"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 model_verbosity = "low"
 model_auto_compact_token_limit = 80000
@@ -22,7 +22,6 @@ hide_rate_limit_model_nudge = true
 [features]
 fast_mode = false
 shell_snapshot = true
-multi_agent = true
 memories = true
 
 [agents]
