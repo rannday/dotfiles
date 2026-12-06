@@ -1,0 +1,3 @@
+# Allow for slower directory scans and process startup on Windows.
+scan_timeout = 200
+command_timeout = 1500

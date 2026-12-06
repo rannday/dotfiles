@@ -7,7 +7,21 @@ function Invoke-shell
   Install-WingetPackage -Id 'Microsoft.PowerShell' -Name 'PowerShell' -Command 'pwsh'
   Install-WingetPackage -Id 'Starship.Starship' -Name 'Starship' -Command 'starship'
 
+  Install-StarshipConfig
   Install-PowerShellProfile
+}
+
+function Install-StarshipConfig
+{
+  $sourceConfig = Join-Path $script:CONF_DIR 'powershell/starship.toml'
+  $targetConfig = Join-Path $HOME '.config/starship.toml'
+
+  if (Test-Path -LiteralPath $targetConfig)
+  {
+    return
+  }
+
+  Install-UserFile -Source $sourceConfig -Destination $targetConfig
 }
 
 function Install-PowerShellProfile
