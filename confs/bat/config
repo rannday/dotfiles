@@ -2,3 +2,4 @@
 --theme-dark="gruvbox-dark"
 --italic-text=always
 --paging=never
+--plain

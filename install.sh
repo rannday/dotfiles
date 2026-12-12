@@ -46,14 +46,12 @@ main() {
   run_module docker
   run_module codex
   run_module grok
-  #run_module antigravity
   run_module caveman
-  #run_module gitkraken-cli
   run_module fff_mcp
   run_module serena
   run_module zed
   #run_module zellij
-  #run_module bat
+  run_module bat
 
   log_ok "All done"
 }

@@ -20,6 +20,7 @@ module_wsl() {
     build-essential python3 python3-venv jq tar gzip xz-utils unzip ripgrep
 
   run_module shell
+  run_module bat
   run_module git
   run_module ssh
   run_module go

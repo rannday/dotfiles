@@ -17,6 +17,7 @@ __pycache__
 *.pfx
 id_rsa
 id_ed25519
+id_ecdsa*
 
 # Local credentials and sessions
 auth.json

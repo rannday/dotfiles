@@ -43,11 +43,6 @@ official_marketplace_auto_installed = true
 name = "xAI Official"
 git = "https://github.com/xai-org/plugin-marketplace.git"
 
-[mcp_servers.gk]
-command = "gk"
-args = ["mcp"]
-enabled = false
-
 [mcp_servers.github]
 type = "http"
 url = "https://api.githubcopilot.com/mcp/"
@@ -76,30 +71,6 @@ startup_timeout_sec = 90
 command = "serena"
 args = ["start-mcp-server", "--project-from-cwd", "--context=grok"]
 
-# Hide GitKraken cloud and UI tools so a turn is not spent calling them.
-# Deny rules below still block a call if this map is ignored.
-[disabled_mcp_tools]
-gk = [
-  "app_tool_box",
-  "app_update_user_preferences",
-  "git_commit_composer",
-  "git_resolve",
-  "gitkraken_workspace_list",
-  "gitlens_launchpad",
-  "gitlens_start_review",
-  "gitlens_start_work",
-  "issues_add_comment",
-  "issues_assigned_to_me",
-  "issues_create",
-  "issues_get_detail",
-  "pull_request_assigned_to_me",
-  "pull_request_create",
-  "pull_request_create_review",
-  "pull_request_get_comments",
-  "pull_request_get_detail",
-  "repository_get_file_content",
-]
-
 # [ui] permission_mode stays unset. always-approve skips MCP ask rules.
 # A live file may set it. Do not copy that mode into source.
 # Install overwrites ~/.grok/config.toml. Restore [ui] permission_mode,
@@ -112,20 +83,6 @@ allow = [
   "Read",
   "Edit",
   "Write",
-  # GitKraken local git. Server name is gk, so the tool prefix is gk__.
-  # Cloud issue, PR, file, and GitLens tools are denied below.
-  "MCPTool(gk__git_status)",
-  "MCPTool(gk__git_log_or_diff)",
-  "MCPTool(gk__git_blame)",
-  "MCPTool(gk__git_graph)",
-  # List stays allowed. MCPTool matches the tool id, not action.
-  # tool_gate.py denies action create and names the chat confirm.
-  # Do not also put this tool on ask. That would ask for list.
-  "MCPTool(gk__git_branch)",
-  "MCPTool(gk__git_fetch)",
-  "MCPTool(gk__git_add)",
-  "MCPTool(gk__git_commit)",
-  "MCPTool(gk__git_push)",
   # GitHub API reads, issues, pull requests, reviews, checks, and releases.
   # Remote file writes, branch creation, and repo admin stay off this list.
   # Local-tree reads are not a static deny. tool_gate.py denies
@@ -171,7 +128,6 @@ allow = [
   "MCPTool(serena__insert_after_symbol)",
   "MCPTool(serena__rename_symbol)",
   # safe_delete_symbol stays on ask. Do not also allow it.
-  # git remote -v stays. gk has no remote tool.
   "Bash(git remote -v)",
   # Go
   "Bash(go version)",
@@ -202,14 +158,6 @@ deny = [
   "MCPTool(github__fork_repository)",
   "MCPTool(github__update_pull_request_branch)",
   "MCPTool(github__actions_run_trigger)",
-  "MCPTool(gk__git_commit_composer)",
-  "MCPTool(gk__git_resolve)",
-  "MCPTool(gk__gitlens_*)",
-  "MCPTool(gk__issues_*)",
-  "MCPTool(gk__pull_request_*)",
-  "MCPTool(gk__repository_get_file_content)",
-  "MCPTool(gk__gitkraken_workspace_list)",
-  "MCPTool(gk__app_*)",
   "MCPTool(serena__activate_project)",
   # Secret files. Windows has no kernel sandbox, so these are the bind.
   # Read denies also cover grep and shell paths that touch the same files.
@@ -292,10 +240,6 @@ ask = [
   "Bash(git switch:*)",
   "Bash(git restore:*)",
   "Bash(npx *)",
-  "MCPTool(gk__git_checkout)",
-  "MCPTool(gk__git_stash)",
-  "MCPTool(gk__git_pull)",
-  "MCPTool(gk__git_worktree)",
   # Confirm. Not also on allow. always-approve skips this prompt.
   "MCPTool(serena__safe_delete_symbol)",
   "MCPTool(serena__onboarding)",

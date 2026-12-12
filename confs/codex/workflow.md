@@ -71,9 +71,9 @@ Untracked content, submodules, task-baseline comparison, unexpected edits/deleti
 
 Run formatting, targeted tests, and diagnostics explicitly for changed code before finishing. Keep formatter rewrites and inspect them. For Go, test/vet touched packages, test `./...` for module changes, and run diagnostics. Other stacks need their own checks. Report skipped checks.
 
-Grok registers snapshots, formatting, and tests. Antigravity implements these checks, but no shipped registration or installer enables them. Grok review lives in `grok_review.py`; no shipped hook registration invokes it. Hooks are limited guards: dynamic shell expressions, indirect paths, and unregistered tool forms may evade static checks. Native sandbox and approval boundaries remain necessary.
+Grok registers snapshots, formatting, and tests. Grok review lives in `grok_review.py`; no shipped hook registration invokes it. Hooks are limited guards: dynamic shell expressions, indirect paths, and unregistered tool forms may evade static checks. Native sandbox and approval boundaries remain necessary.
 
-Retained state: Codex no longer records interactive process metadata; old runtime files are left untouched. Grok keeps turn snapshots. If invoked, Antigravity also writes snapshots, a session cursor, a same-diff test cache, and a bounded continuation record. These temporary files have no automatic expiry. Retired Codex snapshots, continuations, review caches, Go bookkeeping, and search counters are no longer written; old runtime files are left untouched.
+Retained state: Codex no longer records interactive process metadata; old runtime files are left untouched. Grok keeps turn snapshots. These temporary files have no automatic expiry. Retired Codex snapshots, continuations, review caches, Go bookkeeping, and search counters are no longer written; old runtime files are left untouched.
 
 AGENTS.md owns routing, documentation lookup, delegation mappings, and completion reporting.
 

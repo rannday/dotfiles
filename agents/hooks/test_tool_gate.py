@@ -27,17 +27,6 @@ class ToolGateTests(unittest.TestCase):
       os.environ['GROK_TOOL_GATE_STATE'] = self._old
     self._tmp.cleanup()
 
-  def test_git_branch_stays_allow_not_ask(self):
-    root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'confs', 'grok')
-    with open(os.path.join(root, 'config.toml'), encoding='utf-8') as handle:
-      text = handle.read()
-    allow = permission_list(text, 'allow')
-    ask = permission_list(text, 'ask')
-    deny = permission_list(text, 'deny')
-    self.assertIn('"MCPTool(gk__git_branch)"', allow)
-    self.assertNotIn('gk__git_branch', ask)
-    self.assertNotIn('gk__git_branch', deny)
-
   def test_serena_rename_stays_allow(self):
     root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'confs', 'grok')
     with open(os.path.join(root, 'config.toml'), encoding='utf-8') as handle:

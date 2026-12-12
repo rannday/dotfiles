@@ -24,6 +24,7 @@ function Main
   #Update-WingetSources
 
   Invoke-DotfilesModule shell
+  Invoke-DotfilesModule bat
   Invoke-DotfilesModule git
   Invoke-DotfilesModule ssh
   Invoke-DotfilesModule go
@@ -32,9 +33,7 @@ function Main
   Invoke-DotfilesModule docker
   Invoke-DotfilesModule codex
   Invoke-DotfilesModule grok
-  #Invoke-DotfilesModule antigravity
   Invoke-DotfilesModule caveman
-  #Invoke-DotfilesModule gitkraken-cli
   Invoke-DotfilesModule fff_mcp
   Invoke-DotfilesModule serena
   Invoke-DotfilesModule zed

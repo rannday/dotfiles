@@ -37,8 +37,8 @@ These routes are preferences; native tools remain available when useful. Call `s
 | Local text, git repo | `fff__grep`, or `fff__multi_grep` for name variants |
 | Go workspace, file, symbol, API | `gopls__go_workspace`, `gopls__go_file_context`, `gopls__go_search`, `gopls__go_package_api`, `gopls__go_symbol_references` |
 | Go diagnostics, rename, vulns | `gopls__go_diagnostics`, `gopls__go_rename_symbol`, `gopls__go_vulncheck` |
-| Local git status, log, diff, blame, branch, graph | `gk__git_status`, `gk__git_log_or_diff`, `gk__git_blame`, `gk__git_branch`, `gk__git_graph` |
-| Local worktree list | `gk__git_worktree` with `action` `list` |
+| Local Git status, log, diff, blame, branch, graph | Native Git |
+| Local worktree list | `git worktree list` |
 | Remote GitHub issues, PRs, checks, code, files | `github__*` on the allow list. Checks are `actions_list`, `actions_get`, and `get_job_logs`. |
 | Symbol overview, refs, full body replace, non-Go rename | Serena. Call `search_tool` first. Go refs, rename, diagnostics, and vulncheck stay on `gopls`. |
 | Native tools and shell Git | Available when useful. Inspection is read-only; consequential changes need authorization. |
@@ -51,7 +51,7 @@ Prefer Serena for symbol structure: `get_symbols_overview`, `find_symbol`, `find
 
 Go task: `go_workspace` first. `file` arguments are absolute paths. Before the first Go edit in the session, `go_vulncheck` once. After the first read of a Go file, `go_file_context`. Before changing a definition, `go_symbol_references`. `go_rename_symbol` returns edits. Apply them. It does not write the files. After Go edits, `go_diagnostics` on those paths. After `go.mod` or `go.sum` changes, `go_vulncheck` again. Hint and info diagnostics can wait.
 
-gk: server name `gk`, tool prefix `gk__`. Pass `directory`. Prefer it for local Git. Cloud and UI tools remain excluded. Native Git inspection is available. Commit, push, worktree changes, checkout, stash, pull, and branch creation need authorization; listing does not authorize mutation. Honor authorization already given. Remote issues and PRs go to `github`.
+Use native Git for local Git inspection. Commit, push, worktree changes, checkout, stash, pull, and branch creation need authorization. Honor authorization already given. Remote issues and PRs go to `github`.
 
 github: remote repos only. Do not read the local tree through it. Call `github__get_me` when the owner is unknown. Paginate. Set `fields` when the schema has them. `search_code` and `get_file_contents` are for GitHub, not this checkout. Excluded: `merge_pull_request`, `delete_repository`, `delete_file`, `push_files`, `create_or_update_file`, `create_branch`, `create_repository`, `fork_repository`, `update_pull_request_branch`, `actions_run_trigger`. Issue and pull-request writes on the allow list do not prompt. Confirm in chat before those calls.
 
@@ -89,7 +89,7 @@ Investigator and reviewer catalogs are `read_file`, `grep`, `list_dir`, and `run
 
 For broad cold-start localization or an unsuccessful search, consider `cavecrew-investigator`. On this host, map `caveman-explore` to that investigator rather than its Claude tools and `haiku` references. Trivial known work stays inline.
 
-Shared workspace when you are waiting on the diff. `isolation: worktree` only when you and the child would edit the same files. Report the worktree path and wait. No apply tool. `gk__git_worktree` can list. It is not the merge.
+Shared workspace when you are waiting on the diff. `isolation: worktree` only when you and the child would edit the same files. Report the worktree path and wait. No apply tool. List worktrees with `git worktree list`.
 
 Bundled `review` owns a PR, branch, or uncommitted review as a process. `caveman-review` owns one-line comment text. Crew reviewer owns a small audit.
 

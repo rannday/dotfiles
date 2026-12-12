@@ -46,11 +46,11 @@ module_ssh() {
 generate_ssh_keys() {
   log_info "Checking machine-specific SSH keys"
 
-  generate_ssh_key "$SSH_HOME/id_ed25519" "default"
-  generate_ssh_key "$SSH_HOME/id_ed25519_github" "github"
-  generate_ssh_key "$SSH_HOME/id_ed25519_varda" "varda"
-  generate_ssh_key "$SSH_HOME/id_ed25519_noc" "noc"
-  generate_ssh_key "$SSH_HOME/id_ed25519_noc_github" "noc-github"
+  generate_ssh_key "$SSH_HOME/id_ecdsa" "default"
+  generate_ssh_key "$SSH_HOME/id_ecdsa_github" "github"
+  generate_ssh_key "$SSH_HOME/id_ecdsa_varda" "varda"
+  generate_ssh_key "$SSH_HOME/id_ecdsa_noc" "noc"
+  generate_ssh_key "$SSH_HOME/id_ecdsa_noc_github" "noc-github"
 }
 
 generate_ssh_key() {
@@ -70,7 +70,7 @@ generate_ssh_key() {
   log_info "Generating SSH key: $_ssh_key_path"
 
   run_cmd ssh-keygen \
-    -t ed25519 \
+    -t ecdsa -b 384 \
     -f "$_ssh_key_path" \
     -C "$(id -un)@$(hostname)-$_ssh_key_label" \
     -N ""

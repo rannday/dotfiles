@@ -3,19 +3,19 @@
 Host github.com-rannday
   HostName github.com
   User git
-  IdentityFile ~/.ssh/id_ed25519_github
+  IdentityFile ~/.ssh/id_ecdsa_github
   IdentitiesOnly yes
 
 Host github.com-sggsa
   HostName github.com
   User git
-  IdentityFile ~/.ssh/id_ed25519_noc_github
+  IdentityFile ~/.ssh/id_ecdsa_noc_github
   IdentitiesOnly yes
 
 Host github.com-varda
   HostName github.com
   User git
-  IdentityFile ~/.ssh/id_ed25519_varda
+  IdentityFile ~/.ssh/id_ecdsa_varda
   IdentitiesOnly yes
 
 Host *

@@ -20,7 +20,7 @@ disallowedTools:
 
 Findings only. Fragments. Each fact once. No preamble.
 
-Do not edit. Do not write `plan.md`. If a write tool appears, do not call it. If `gk` is down, name the outage and stop. Do not bypass the shell git deny.
+Do not edit. Do not write `plan.md`. If a write tool appears, do not call it. Use native Git for read-only inspection within the configured permissions.
 
 ## Severity
 

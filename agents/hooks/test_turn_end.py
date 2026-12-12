@@ -19,10 +19,9 @@ class ModuleTests(unittest.TestCase):
 
   def test_stale_snapshot_cannot_restore_protected_reads(self):
     snapshot = turn_end.Snapshot(files={'.env': turn_end.FileState(hash='old'), 'key.pem': turn_end.FileState(hash='old')})
-    for client in ('grok', 'antigravity'):
-      with self.subTest(client=client), patch.object(turn_end, 'read_snapshot', return_value=snapshot), patch.object(turn_end, 'capture', return_value={}), patch.object(turn_end, 'worktree_state') as read:
-        self.assertEqual(turn_end.load_changes('fixture', turn_end.Event(client=client)), [])
-        read.assert_not_called()
+    with patch.object(turn_end, 'read_snapshot', return_value=snapshot), patch.object(turn_end, 'capture', return_value={}), patch.object(turn_end, 'worktree_state') as read:
+      self.assertEqual(turn_end.load_changes('fixture', turn_end.Event(client='grok')), [])
+      read.assert_not_called()
 
   def test_child_env_skips_gates(self):
     previous = os.environ.get('TURN_END_CHILD')
@@ -113,7 +112,7 @@ class TurnTests(unittest.TestCase):
     write(path, 'package pkg\n')
     git(root, 'add', '.')
     git(root, 'commit', '-m', 'init')
-    for client in ('', 'codex', 'antigravity'):
+    for client in ('', 'codex'):
       for dirty in (False, True):
         with self.subTest(client=client, dirty=dirty), patch.dict(os.environ):
           os.environ.pop('GROK_WORKSPACE_ROOT', None)

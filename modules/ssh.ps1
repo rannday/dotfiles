@@ -24,11 +24,11 @@ function Invoke-ssh
     }
   }
 
-  New-SshKeyIfMissing -Path (Join-Path $script:SSH_HOME 'id_ed25519') -Label 'default'
-  New-SshKeyIfMissing -Path (Join-Path $script:SSH_HOME 'id_ed25519_github') -Label 'github'
-  New-SshKeyIfMissing -Path (Join-Path $script:SSH_HOME 'id_ed25519_varda') -Label 'varda'
-  New-SshKeyIfMissing -Path (Join-Path $script:SSH_HOME 'id_ed25519_noc') -Label 'noc'
-  New-SshKeyIfMissing -Path (Join-Path $script:SSH_HOME 'id_ed25519_noc_github') -Label 'noc-github'
+  New-SshKeyIfMissing -Path (Join-Path $script:SSH_HOME 'id_ecdsa') -Label 'default'
+  New-SshKeyIfMissing -Path (Join-Path $script:SSH_HOME 'id_ecdsa_github') -Label 'github'
+  New-SshKeyIfMissing -Path (Join-Path $script:SSH_HOME 'id_ecdsa_varda') -Label 'varda'
+  New-SshKeyIfMissing -Path (Join-Path $script:SSH_HOME 'id_ecdsa_noc') -Label 'noc'
+  New-SshKeyIfMissing -Path (Join-Path $script:SSH_HOME 'id_ecdsa_noc_github') -Label 'noc-github'
 
   Install-SshConfig
 
@@ -71,11 +71,11 @@ function New-SshKeyIfMissing
 
   if ($script:DRY_RUN)
   {
-    Write-Log "DRY RUN: ssh-keygen -t ed25519 -f $Path -C $comment -N empty"
+    Write-Log "DRY RUN: ssh-keygen -t ecdsa -b 384 -f $Path -C $comment -N empty"
     return
   }
 
-  ssh-keygen -t ed25519 -f $Path -C $comment -N ''
+  ssh-keygen -t ecdsa -b 384 -f $Path -C $comment -N ''
 
   if ($LASTEXITCODE -ne 0)
   {
