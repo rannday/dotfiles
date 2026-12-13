@@ -6,7 +6,7 @@ tool_output_token_limit = 12000
 personality = "pragmatic"
 web_search = "cached"
 sandbox_mode = "workspace-write"
-approval_policy = "on-request"
+approval_policy = { granular = { sandbox_approval = true, rules = true, mcp_elicitations = true, request_permissions = true, skill_approval = true } }
 approvals_reviewer = "auto_review"
 developer_instructions = """
 Follow ~/.codex/AGENTS.md for voice, tool routing, bounded discovery, permitted fallbacks, authorization, and secret protection.
