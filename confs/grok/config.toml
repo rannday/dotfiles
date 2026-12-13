@@ -67,10 +67,6 @@ type = "stdio"
 enabled = true
 startup_timeout_sec = 90
 
-[mcp_servers.serena]
-command = "serena"
-args = ["start-mcp-server", "--project-from-cwd", "--context=grok"]
-
 # [ui] permission_mode stays unset. always-approve skips MCP ask rules.
 # A live file may set it. Do not copy that mode into source.
 # Install overwrites ~/.grok/config.toml. Restore [ui] permission_mode,
@@ -85,9 +81,6 @@ allow = [
   "Write",
   # GitHub API reads, issues, pull requests, reviews, checks, and releases.
   # Remote file writes, branch creation, and repo admin stay off this list.
-  # Local-tree reads are not a static deny. tool_gate.py denies
-  # github__get_file_contents and github__search_code when owner/repo
-  # matches a local git remote. Other remotes stay allowed.
   "MCPTool(github__get_*)",
   "MCPTool(github__list_*)",
   "MCPTool(github__search_*)",
@@ -105,29 +98,6 @@ allow = [
   "MCPTool(github__request_copilot_review)",
   "MCPTool(fff__*)",
   "MCPTool(gopls__*)",
-  # Sequence is not a static deny. tool_gate.py denies a .go edit with no
-  # prior gopls__go_symbol_references, and blocks Stop with no
-  # gopls__go_diagnostics after. The same hook covers Serena symbol edits,
-  # replace_content, and replace_in_files when the call can touch .go.
-  # serena__rename_symbol stays on allow. The hook denies a .go path and
-  # names gopls__go_rename_symbol. Non-go rename stays allowed.
-  # Do not deny gopls__*.
-  # Serena symbol reads and symbol edits. Named tools only.
-  # A wildcard allow skips the ask rules under always-approve.
-  "MCPTool(serena__initial_instructions)",
-  "MCPTool(serena__list_memories)",
-  "MCPTool(serena__read_memory)",
-  "MCPTool(serena__get_symbols_overview)",
-  "MCPTool(serena__find_symbol)",
-  "MCPTool(serena__find_referencing_symbols)",
-  "MCPTool(serena__find_declaration)",
-  "MCPTool(serena__find_implementations)",
-  "MCPTool(serena__get_diagnostics_for_file)",
-  "MCPTool(serena__replace_symbol_body)",
-  "MCPTool(serena__insert_before_symbol)",
-  "MCPTool(serena__insert_after_symbol)",
-  "MCPTool(serena__rename_symbol)",
-  # safe_delete_symbol stays on ask. Do not also allow it.
   "Bash(git remote -v)",
   # Go
   "Bash(go version)",
@@ -158,7 +128,6 @@ deny = [
   "MCPTool(github__fork_repository)",
   "MCPTool(github__update_pull_request_branch)",
   "MCPTool(github__actions_run_trigger)",
-  "MCPTool(serena__activate_project)",
   # Secret files. Windows has no kernel sandbox, so these are the bind.
   # Read denies also cover grep and shell paths that touch the same files.
   "Read(**/.env)",
@@ -241,12 +210,6 @@ ask = [
   "Bash(git restore:*)",
   "Bash(npx *)",
   # Confirm. Not also on allow. always-approve skips this prompt.
-  "MCPTool(serena__safe_delete_symbol)",
-  "MCPTool(serena__onboarding)",
-  "MCPTool(serena__write_memory)",
-  "MCPTool(serena__edit_memory)",
-  "MCPTool(serena__rename_memory)",
-  "MCPTool(serena__delete_memory)",
   "Bash(git remote set-url:*)",
   "Bash(Remove-Item *)",
   "Bash(remove-item *)",

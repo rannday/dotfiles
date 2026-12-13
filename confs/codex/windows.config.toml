@@ -80,15 +80,6 @@ args = [
 ]
 enabled_tools = ["read_query", "list_tables", "describe_table"]
 
-#[mcp_servers.kea]
-#default_tools_approval_mode = "prompt"
-#command = 'C:\Users\rannd\AppData\Local\bin\kea-mcp.exe'
-#startup_timeout_sec = 90
-#tool_timeout_sec = 420
-
-#[mcp_servers.kea.tools]
-#kea_discover = { approval_mode = "approve" }
-#kea_status_get = { approval_mode = "approve" }
 
 [mcp_servers.gopls]
 default_tools_approval_mode = "prompt"
@@ -106,26 +97,6 @@ go_symbol_references = { approval_mode = "approve" }
 go_vulncheck = { approval_mode = "approve" }
 go_workspace = { approval_mode = "approve" }
 
-[mcp_servers.serena]
-default_tools_approval_mode = "prompt"
-command = "serena"
-args = ["start-mcp-server", "--project-from-cwd", "--context=C:/Users/rannd/.codex/serena-context.yml"]
-startup_timeout_sec = 90
-disabled_tools = ["activate_project"]
-
-[mcp_servers.serena.tools]
-initial_instructions = { approval_mode = "approve" }
-check_onboarding_performed = { approval_mode = "approve" }
-get_current_config = { approval_mode = "approve" }
-list_memories = { approval_mode = "approve" }
-read_memory = { approval_mode = "approve" }
-read_file = { approval_mode = "approve" }
-get_symbols_overview = { approval_mode = "approve" }
-find_symbol = { approval_mode = "approve" }
-find_referencing_symbols = { approval_mode = "approve" }
-find_declaration = { approval_mode = "approve" }
-find_implementations = { approval_mode = "approve" }
-get_diagnostics_for_file = { approval_mode = "approve" }
 
 [mcp_servers.playwright]
 default_tools_approval_mode = "prompt"
@@ -268,9 +239,6 @@ trust_level = "trusted"
 [projects.'c:\users\rannd\projects\kea-simple']
 trust_level = "trusted"
 
-[projects.'c:\users\rannd\projects\kea-mcp']
-trust_level = "trusted"
-
 [projects.'c:\users\rannd\projects\kea-cb-commands']
 trust_level = "trusted"
 
@@ -280,11 +248,8 @@ trust_level = "trusted"
 [projects.'c:\users\rannd\projects\work\cog']
 trust_level = "trusted"
 
-[projects.'c:\users\rannd\projects\work\cable-dhcp']
+[projects.'c:\users\rannd\projects\work\kea-config']
 trust_level = "trusted"
 
-[projects.'c:\users\rannd\projects\work\cable-dhcp-testing']
-trust_level = "trusted"
-
-[projects.'c:\users\rannd\projects\work\ftth-dhcp']
+[projects.'c:\users\rannd\projects\work\panos-backups']
 trust_level = "trusted"

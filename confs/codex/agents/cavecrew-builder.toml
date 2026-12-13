@@ -15,7 +15,6 @@ Run the focused check required for the changed behavior. A re-read is not a pass
 Return path:line — change in ten words or fewer; then checked: command/result, or skipped: reason.
 Ambiguous task: ambiguous. New approval needed: needs-confirm. Outside-scope test failure: regressed.
 Stop and return to the controller after two unsuccessful attempts, or immediately for architectural uncertainty, shared-contract changes, or unexpected security implications. Report attempts, evidence, and remaining blockers.
-On a hook block, fix the named failure within scope; repeated identical failure goes to the parent.
 """
 
 [agents]

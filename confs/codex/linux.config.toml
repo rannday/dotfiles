@@ -6,7 +6,7 @@ tool_output_token_limit = 12000
 personality = "pragmatic"
 web_search = "cached"
 default_permissions = "workspace-git"
-approval_policy = "on-request"
+approval_policy = { granular = { sandbox_approval = true, rules = true, mcp_elicitations = true, request_permissions = true, skill_approval = true } }
 approvals_reviewer = "auto_review"
 developer_instructions = """
 Follow ~/.codex/AGENTS.md for voice, tool routing, bounded discovery, permitted fallbacks, authorization, and secret protection.
@@ -84,26 +84,6 @@ go_symbol_references = { approval_mode = "approve" }
 go_vulncheck = { approval_mode = "approve" }
 go_workspace = { approval_mode = "approve" }
 
-[mcp_servers.serena]
-default_tools_approval_mode = "prompt"
-command = "serena"
-args = ["start-mcp-server", "--project-from-cwd", "--context=/home/rann/.codex/serena-context.yml"]
-startup_timeout_sec = 90
-disabled_tools = ["activate_project"]
-
-[mcp_servers.serena.tools]
-initial_instructions = { approval_mode = "approve" }
-check_onboarding_performed = { approval_mode = "approve" }
-get_current_config = { approval_mode = "approve" }
-list_memories = { approval_mode = "approve" }
-read_memory = { approval_mode = "approve" }
-read_file = { approval_mode = "approve" }
-get_symbols_overview = { approval_mode = "approve" }
-find_symbol = { approval_mode = "approve" }
-find_referencing_symbols = { approval_mode = "approve" }
-find_declaration = { approval_mode = "approve" }
-find_implementations = { approval_mode = "approve" }
-get_diagnostics_for_file = { approval_mode = "approve" }
 
 [mcp_servers.playwright]
 default_tools_approval_mode = "prompt"
@@ -246,9 +226,6 @@ trust_level = "trusted"
 [projects.'/home/rann/Projects/kea-simple']
 trust_level = "trusted"
 
-[projects.'/home/rann/Projects/kea-mcp']
-trust_level = "trusted"
-
 [projects.'/home/rann/Projects/kea-cb-commands']
 trust_level = "trusted"
 
@@ -258,11 +235,8 @@ trust_level = "trusted"
 [projects.'/home/rann/Projects/work/cog']
 trust_level = "trusted"
 
-[projects.'/home/rann/Projects/work/dhcp-cable']
+[projects.'/home/rann/Projects/work/kea-config']
 trust_level = "trusted"
 
-[projects.'/home/rann/Projects/work/dhcp-cable-testing']
-trust_level = "trusted"
-
-[projects.'/home/rann/Projects/work/dhcp-ftth']
+[projects.'/home/rann/Projects/work/panos-backups']
 trust_level = "trusted"

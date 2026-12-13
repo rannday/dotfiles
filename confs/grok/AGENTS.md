@@ -40,14 +40,11 @@ These routes are preferences; native tools remain available when useful. Call `s
 | Local Git status, log, diff, blame, branch, graph | Native Git |
 | Local worktree list | `git worktree list` |
 | Remote GitHub issues, PRs, checks, code, files | `github__*` on the allow list. Checks are `actions_list`, `actions_get`, and `get_job_logs`. |
-| Symbol overview, refs, full body replace, non-Go rename | Serena. Call `search_tool` first. Go refs, rename, diagnostics, and vulncheck stay on `gopls`. |
 | Native tools and shell Git | Available when useful. Inspection is read-only; consequential changes need authorization. |
 
 Prefer fff for discovery and text search: short queries, bounded matches, then read owning ranges. Native search is available when useful. If fff errors, name the failure and use a bounded fallback. Delegate broad localization when it improves the task; no search-count gate applies.
 
-Serena: `config.toml` starts it with `--project-from-cwd` and `--context=grok`. That context is one project. Do not call `activate_project`. If `.serena/project.yml` is missing, name that and stop. Do not run `serena project create` unless the user asks. Index once with `serena project index` only when the first symbol call is slow. Do not index every turn. Activation lists memory names. Read a memory when the task needs it. Do not write memories unless the user asks. After onboarding, start a new conversation. The onboarded turn is full.
-
-Prefer Serena for symbol structure: `get_symbols_overview`, `find_symbol`, `find_referencing_symbols`, `find_declaration`. A 1-3 line edit stays `search_replace`. A full symbol body can use `find_symbol` with the body, then `replace_symbol_body`. `safe_delete_symbol` deletes and needs authorization. Use task-relevant references before changing or deleting definitions; hooks do not track tool usage.
+Use task-relevant references before changing or deleting definitions.
 
 Go task: `go_workspace` first. `file` arguments are absolute paths. Before the first Go edit in the session, `go_vulncheck` once. After the first read of a Go file, `go_file_context`. Before changing a definition, `go_symbol_references`. `go_rename_symbol` returns edits. Apply them. It does not write the files. After Go edits, `go_diagnostics` on those paths. After `go.mod` or `go.sum` changes, `go_vulncheck` again. Hint and info diagnostics can wait.
 
@@ -125,22 +122,6 @@ Before `monitor`, `scheduler_create`, or a report on a job that is still running
 
 `workflow` `deep-research` for a sourced investigation. `learn-traces` only after `/learn` has written its run directory.
 
-## Turn-end hook
-
-The grok module copies `windows.hooks.json` or `linux.hooks.json` to `~/.grok/hooks/hooks.json`, shared `turn_end.py`, `tool_gate.py`, and standalone `grok_review.py` to `~/.agents/hooks/bin`, and `rules/voice.md` to `~/.grok/rules/voice.md`.
-
-- `UserPromptSubmit` snapshots the dirty git tree.
-- `Stop` and `SubagentStop` run `format`, then `test`.
-- Not a git repo, missing snapshot, `channel_closed`, or `shutdown`: exit 0.
-- A `Stop` whose `reason` is set and is not `end_turn` exits 0. `SubagentStop` still gates format and test.
-- Empty workspace: exit 1, `hook workspace is empty`. Name that failure.
-- `format` and `test` dispatch by changed path. A turn with no Go files does not look up `gofmt`, `go`, or `gopls`.
-- Go format: `gofmt -w` on every changed `.go` file. A rewrite blocks. Do not revert it.
-- Go test: `go test` and `go vet` on the touched package. `go.mod` or `go.sum` tests `./...`. `gopls check -severity=warning` on every changed `.go` file. A file outside a module is checked, not tested.
-- Grok review is isolated in `grok_review.py` and is not registered as a lifecycle hook. TODO: integrate the standalone runner with a supported Grok review flow. Review only when requested or warranted; do not invent a hook protocol.
-- A block is the next round. Fix the named failure. Eight continuations, then the host forces a stop. Timeouts fail open.
-- Before finish on Go, run the Go sequence above. The hook is the backstop.
-
 ## Caveman Cloud and CLI
 
 The skill pack is installed. The `caveman` CLI, proxy, and Cloud login are not assumed. Grok is not a proxy wrap target. Do not point Grok at a Caveman base URL.
@@ -162,4 +143,3 @@ Read these only when the user asks. If `caveman`, login, project, `GATEWAY`, or 
 - State what changed and how it was validated.
 - If validation was not run, say so.
 - If blocked, name the blocker.
-- A turn-end block is unfinished work. Fix it before you call the turn done.

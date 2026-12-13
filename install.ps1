@@ -35,7 +35,6 @@ function Main
   Invoke-DotfilesModule grok
   Invoke-DotfilesModule caveman
   Invoke-DotfilesModule fff_mcp
-  Invoke-DotfilesModule serena
   Invoke-DotfilesModule zed
   Invoke-DotfilesModule wsl
   #Invoke-DotfilesModule alacritty

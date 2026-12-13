@@ -48,7 +48,6 @@ main() {
   run_module grok
   run_module caveman
   run_module fff_mcp
-  run_module serena
   run_module zed
   #run_module zellij
   run_module bat

@@ -30,7 +30,6 @@ module_wsl() {
   run_module grok
   run_module caveman
   run_module fff_mcp
-  run_module serena
 
   log_ok "WSL development setup complete. Open a new Debian shell; authenticate Codex and Grok separately."
   log_info "Run wsl --shutdown from Windows after setup to apply /etc/wsl.conf."
