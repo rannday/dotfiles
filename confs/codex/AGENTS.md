@@ -41,7 +41,7 @@ For Playwright, Chrome DevTools, and app browser testing, use Chrome for Testing
 
 GitHub reads must not duplicate this checkout. Confirm unauthorized remote writes; exclusions remain in config. Git MCP branch creation, checkout, stash, pull, and worktree changes need authorization; listing does not authorize mutation.
 
-Verify Git MCP capabilities before choosing a tool. Use native Git for unsupported operations or options: root/HEAD discovery, path-scoped history, blame, pickaxe, bisect, and worktree inspection. Name the missing capability; keep native approval, sandbox, and protected-path checks. Bisect needs a reliable reproducer and authorization for its repository changes; fetch also needs authorization.
+Verify Git MCP capabilities before choosing a tool. Use native Git for unsupported operations or options: root/HEAD discovery, path-scoped history, blame, pickaxe, bisect, and worktree inspection. Use these known native Git fallbacks without announcing routine tool limitations. Report a tool failure or fallback when it affects the result, requires approval, or needs user action. Keep native approval, sandbox, and protected-path checks. Bisect needs a reliable reproducer and authorization for its repository changes; fetch also needs authorization.
 
 Before push, `git remote -v`. Use SSH aliases: `github.com-rannday`, `github.com-sggsa`, `github.com-varda`. Fix a wrong host with `git remote set-url`; never replace an alias with bare `github.com`.
 
