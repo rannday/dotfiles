@@ -98,10 +98,21 @@ go_vulncheck = { approval_mode = "approve" }
 go_workspace = { approval_mode = "approve" }
 
 
+[mcp_servers.chrome-devtools]
+default_tools_approval_mode = "prompt"
+command = "cmd"
+args = ["/c", "npx", "-y", "chrome-devtools-mcp@1.16.0", "--executablePath=C:/Users/rannd/tools/chrome-for-testing/chrome-win64/chrome.exe", "--isolated", "--headless"]
+env = { SystemRoot = 'C:\Windows', PROGRAMFILES = 'C:\Program Files' }
+startup_timeout_sec = 20
+
+# The plugin supplies skills; the standalone server above owns the MCP connection.
+[plugins."chrome-devtools-mcp@chrome-devtools-plugins".mcp_servers.chrome-devtools]
+enabled = false
+
 [mcp_servers.playwright]
 default_tools_approval_mode = "prompt"
 command = "npx"
-args = ["-y", "@playwright/mcp@latest"]
+args = ["-y", "@playwright/mcp@latest", "--executable-path", "C:/Users/rannd/tools/chrome-for-testing/chrome-win64/chrome.exe", "--isolated", "--headless"]
 
 [mcp_servers.filesystem]
 default_tools_approval_mode = "prompt"

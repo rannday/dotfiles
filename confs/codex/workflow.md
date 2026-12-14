@@ -19,6 +19,17 @@ Both platform configs approve read-only tools and explicitly prompt for `edit_fi
 
 After an authorized installation, start a fresh Codex session on each platform. Check `/mcp` and `list_allowed_directories`. In an authorized project under those roots, use a disposable fixture: read without approval; deny each `write_file`, `edit_file` (including `dryRun`), `create_directory`, and `move_file` request and confirm unchanged content/paths; then grant each request and verify the expected result. A preview must leave content unchanged. Check both move endpoints. Repeat a small builder/investigator/reviewer task to check inherited routing and approval. Clean only the fixture. TOML parsing and direct MCP calls prove neither fresh-session approval prompts nor denial enforcement; record these checks as UNVERIFIED until exercised interactively.
 
+## Chrome DevTools
+
+The platform configs use the standalone `chrome-devtools` MCP server and disable the plugin's duplicate server. Install the upstream plugin separately to make its skills available:
+
+```sh
+codex plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+codex plugin add chrome-devtools-mcp@chrome-devtools-plugins
+```
+
+Start a fresh Codex session and check `/mcp` and the available skills. Use the relevant upstream skill for Chrome debugging, accessibility, cookies, performance, memory, or connection issues. The CLI skill also requires the CLI installed separately. Keep the plugin and the `chrome-devtools-mcp` version pinned in both platform configs in sync when updating. Chrome, Node.js LTS, and npm are required. The server can inspect and modify browser data; use a suitable browser profile.
+
 ## Git
 
 Never force-push, rebase published commits, or rewrite the history of main. Use ordinary commits and fast-forward pushes. If a push is rejected, stop and report the conflict instead of attempting to resolve it by rewriting history.
