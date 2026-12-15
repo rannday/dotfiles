@@ -26,12 +26,14 @@ module_grok() {
   AGENTS_FILE=$GROK_DIR/AGENTS.md
   CONFIG_FILE=$GROK_DIR/config.toml
   SANDBOX_FILE=$GROK_DIR/linux.sandbox.toml
+  VOICE_FILE=$GROK_DIR/rules/voice.md
   CREW_DIR=$GROK_DIR/agents
   GROK_HOME=$HOME/.grok
 
   require_file "$AGENTS_FILE"
   require_file "$CONFIG_FILE"
   require_file "$SANDBOX_FILE"
+  require_file "$VOICE_FILE"
   require_dir "$CREW_DIR"
 
   run_cmd install -d -m 0755 "$GROK_HOME"
@@ -46,27 +48,7 @@ module_grok() {
     install_user_file "$agent_file" "$GROK_HOME/agents/$(basename -- "$agent_file")" 0644
   done
 
-  install_grok_hooks
+  install_user_file "$VOICE_FILE" "$GROK_HOME/rules/voice.md" 0644
 
   log_ok "Grok config installed: $GROK_HOME"
-}
-
-install_grok_hooks() {
-  hook_json=$CONF_DIR/grok/linux.hooks.json
-  voice=$CONF_DIR/grok/rules/voice.md
-  grok_hooks=$HOME/.grok/hooks
-  grok_rules=$HOME/.grok/rules
-
-  require_file "$hook_json"
-  require_file "$voice"
-
-  # Grok loads ~/.grok/hooks/*.json.
-  # Drop the old config name so those hooks do not run twice.
-  log_info "Installing Grok hooks"
-  install_user_file "$hook_json" "$grok_hooks/hooks.json" 0644
-  install_user_file "$voice" "$grok_rules/voice.md" 0644
-  if [ -f "$grok_hooks/turn_end.json" ]; then
-    run_cmd rm -f -- "$grok_hooks/turn_end.json"
-  fi
-  log_ok "Grok hooks installed: $grok_hooks"
 }
