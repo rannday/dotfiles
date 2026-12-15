@@ -33,7 +33,7 @@ function Main
   Invoke-DotfilesModule docker
   Invoke-DotfilesModule chrome
   Invoke-DotfilesModule codex
-  Invoke-DotfilesModule grok
+  #Invoke-DotfilesModule grok
   Invoke-DotfilesModule caveman
   Invoke-DotfilesModule fff_mcp
   Invoke-DotfilesModule zed

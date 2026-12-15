@@ -46,7 +46,7 @@ main() {
   run_module docker
   run_module chrome
   run_module codex
-  run_module grok
+  # run_module grok
   run_module caveman
   run_module fff_mcp
   run_module zed
