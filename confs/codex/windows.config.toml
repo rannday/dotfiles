@@ -30,6 +30,7 @@ prefer_mxc = true
 include_only = [
   "PATH",
   "SystemRoot",
+  "SystemDrive",
   "WINDIR",
   "LOCALAPPDATA",
   "APPDATA",
