@@ -20,6 +20,29 @@ hide_rate_limit_model_nudge = true
 fast_mode = false
 memories = true
 
+# ============================================================
+# SHELL ENVIRONMENT
+# ============================================================
+
+[shell_environment_policy]
+inherit = "all"
+ignore_default_excludes = false
+exclude = [
+  "ABUSEIPDB_API_KEY",
+  "CABLE_SNMP_COMMUNITY",
+  "CMTS_SNMP_COMMUNITY",
+  "COG_API_CMDHCP",
+  "COG_API_CMDHCP2",
+  "COG_AZURE_CLIENT_SECRET",
+  "COG_DB_CMDHCP",
+  "COG_DB_CMDHCP2",
+  "COG_DB_FTTHDHCP",
+  "CONTEXT7_API_KEY",
+  "GITHUB_PAT_SGGSA",
+  "GITHUB_PAT_TOKEN",
+  "TACACS_PASSWORD"
+]
+
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 3
