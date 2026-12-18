@@ -76,7 +76,6 @@ exclude = [
 
 [windows]
 sandbox = "elevated"
-sandbox_private_desktop = false
 
 [sandbox_workspace_write]
 network_access = true
