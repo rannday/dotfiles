@@ -145,10 +145,6 @@ args = ["/c", "npx", "-y", "chrome-devtools-mcp@1.16.0", "--executablePath=C:/Us
 env = { SystemRoot = 'C:\Windows', PROGRAMFILES = 'C:\Program Files' }
 startup_timeout_sec = 20
 
-# The plugin supplies skills; the standalone server above owns the MCP connection.
-[plugins."chrome-devtools-mcp@chrome-devtools-plugins".mcp_servers.chrome-devtools]
-enabled = false
-
 [mcp_servers.playwright]
 default_tools_approval_mode = "auto"
 command = "npx"
@@ -308,3 +304,56 @@ trust_level = "trusted"
 
 [projects.'c:\users\rannd\projects\work\panos-backups']
 trust_level = "trusted"
+
+[desktop]
+open-link-in-target-preference = "external-browser"
+open-local-url-in-target-preference = "external-browser"
+"browser-family-enabled:chrome" = false
+
+[plugins."chrome-devtools-mcp@chrome-devtools-plugins".mcp_servers.chrome-devtools]
+enabled = false
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = false
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = false
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = false
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = false
+
+[plugins."plan@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[apps.connector_openai_codex_document_control]
+enabled = true
+
+[apps.connector_openai_chatgpt_pets]
+enabled = false
+
+[apps.connector_openai_hotline]
+enabled = false
+
+[apps.connector_openai_pages]
+enabled = false
+
+[apps.connector_openai_automations]
+enabled = false
