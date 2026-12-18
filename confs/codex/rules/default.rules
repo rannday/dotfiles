@@ -1,119 +1,51 @@
 # ============================================================
-# DEFAULT EXECUTION POLICY
+# CODEX EXECUTION POLICY
 # ============================================================
-# General cross-platform review gates.
-# Keep OS, language, git, package manager, and destructive rules split out.
+# Let the native sandbox handle routine development operations.
+# Require approval for selected destructive or sensitive commands.
 
-# ============================================================
-# SHELL WRAPPERS
-# ============================================================
-
+# Git
 prefix_rule(
-    pattern = [["bash", "sh", "zsh"], ["-c", "-lc"]],
+    pattern = ["git", "reset", "--hard"],
     decision = "prompt",
-    justification = "Shell wrapper execution requires review because it may hide multiple commands.",
 )
 
 prefix_rule(
-    pattern = ["powershell"],
+    pattern = ["git", "push"],
     decision = "prompt",
-    justification = "PowerShell execution requires review because it may hide multiple commands.",
 )
 
+# Docker
 prefix_rule(
-    pattern = ["pwsh"],
+    pattern = ["docker", "system", "prune"],
     decision = "prompt",
-    justification = "PowerShell execution requires review because it may hide multiple commands.",
 )
 
 prefix_rule(
-    pattern = ["cmd", "/c"],
+    pattern = ["docker", "volume", ["rm", "prune"]],
     decision = "prompt",
-    justification = "Windows cmd wrapper execution requires review because it may hide multiple commands.",
 )
 
-
-# ============================================================
-# TASK RUNNERS
-# ============================================================
-
+# Remote administration
 prefix_rule(
-    pattern = ["make"],
+    pattern = [["ssh", "scp", "sftp", "rsync"]],
     decision = "prompt",
-    justification = "Make targets can run arbitrary project-defined commands.",
 )
 
+# Privilege escalation
 prefix_rule(
-    pattern = ["mage"],
+    pattern = [["sudo", "doas"]],
     decision = "prompt",
-    justification = "Mage targets can run arbitrary project-defined commands.",
 )
 
+# Package publishing
 prefix_rule(
-    pattern = ["task"],
+    pattern = ["npm", "publish"],
     decision = "prompt",
-    justification = "Task runner commands can run arbitrary project-defined commands.",
 )
 
+# GitHub repository deletion
 prefix_rule(
-    pattern = ["just"],
+    pattern = ["gh", "repo", "delete"],
     decision = "prompt",
-    justification = "Justfile recipes can run arbitrary project-defined commands.",
-)
-
-
-# ============================================================
-# BULK FILE OPERATIONS
-# ============================================================
-
-prefix_rule(
-    pattern = ["find", "."],
-    decision = "prompt",
-    justification = "Repository-wide find commands may be paired with bulk edits or deletes.",
-)
-
-prefix_rule(
-    pattern = ["xargs"],
-    decision = "prompt",
-    justification = "xargs can apply commands across many files.",
-)
-
-prefix_rule(
-    pattern = ["sed", "-i"],
-    decision = "prompt",
-    justification = "In-place text replacement requires review.",
-)
-
-prefix_rule(
-    pattern = ["perl", "-pi"],
-    decision = "prompt",
-    justification = "In-place text replacement requires review.",
-)
-
-# ============================================================
-# FILE SEARCH / READ-ONLY INSPECTION
-# ============================================================
-
-prefix_rule(
-    pattern = [["mkdir", "mkdir.exe", "Get-Date"]],
-    decision = "allow",
-    justification = "Directory creation and date inspection match the Grok allow policy.",
-)
-
-prefix_rule(
-    pattern = [["New-Item", "new-item"]],
-    decision = "prompt",
-    justification = "File creation and overwrites need review; use mkdir for directory creation.",
-)
-
-prefix_rule(
-    pattern = ["rg"],
-    decision = "allow",
-    justification = "ripgrep is a read-only file search command.",
-)
-
-prefix_rule(
-    pattern = ["fff-mcp"],
-    decision = "allow",
-    justification = "fff-mcp starts the read-only fff MCP file search server.",
 )

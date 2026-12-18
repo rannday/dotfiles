@@ -1,18 +1,35 @@
+# ============================================================
+# MODEL
+# ============================================================
+
 model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 model_verbosity = "low"
-model_auto_compact_token_limit = 80000
-tool_output_token_limit = 12000
+#model_auto_compact_token_limit = 80000
+#tool_output_token_limit = 12000
 personality = "pragmatic"
 web_search = "cached"
+
+# ============================================================
+# EXECUTION AND APPROVALS
+# ============================================================
+
 sandbox_mode = "workspace-write"
-approval_policy = { granular = { sandbox_approval = true, rules = true, mcp_elicitations = true, request_permissions = true, skill_approval = true } }
+#approval_policy = { granular = { sandbox_approval = true, rules = true, mcp_elicitations = true, request_permissions = true, skill_approval = true } }
+approval_policy = "on-request"
 approvals_reviewer = "auto_review"
 developer_instructions = """
-Follow ~/.codex/AGENTS.md for voice, tool routing, bounded discovery, permitted fallbacks, authorization, and secret protection.
-Never force-push, rebase published commits, or rewrite the history of main. Use ordinary commits and fast-forward pushes. If a push is rejected, stop and report the conflict instead of attempting to resolve it by rewriting history.
+Follow ~/.codex/AGENTS.md.
 """
-suppress_unstable_features_warning = true
+#developer_instructions = """
+#Follow ~/.codex/AGENTS.md for voice, tool routing, bounded discovery, permitted fallbacks, authorization, and secret protection.
+#Never force-push, rebase published commits, or rewrite the history of main. Use ordinary commits and fast-forward pushes. If a push is rejected, stop and report the conflict instead of attempting to resolve it by rewriting history.
+#"""
+#suppress_unstable_features_warning = true
+
+# ============================================================
+# INTERFACE
+# ============================================================
 
 [tui]
 theme = "gruvbox-dark"
@@ -20,33 +37,46 @@ theme = "gruvbox-dark"
 [notice]
 hide_rate_limit_model_nudge = true
 
+# ============================================================
+# FEATURES
+# ============================================================
+
 [features]
 fast_mode = false
-shell_snapshot = true
+#shell_snapshot = true
 memories = true
-prefer_mxc = true
+#prefer_mxc = true
+
+# ============================================================
+# SHELL ENVIRONMENT
+# ============================================================
 
 [shell_environment_policy]
-include_only = [
-  "PATH",
-  "SystemRoot",
-  "SystemDrive",
-  "WINDIR",
-  "LOCALAPPDATA",
-  "APPDATA",
-  "USERPROFILE",
-  "TEMP",
-  "TMP",
+inherit = "all"
+ignore_default_excludes = false
+exclude = [
+  "ABUSEIPDB_API_KEY",
+  "CABLE_SNMP_COMMUNITY",
+  "CMTS_SNMP_COMMUNITY",
+  "COG_API_CMDHCP",
+  "COG_API_CMDHCP2",
+  "COG_AZURE_CLIENT_SECRET",
+  "COG_DB_CMDHCP",
+  "COG_DB_CMDHCP2",
+  "COG_DB_FTTHDHCP",
+  "CONTEXT7_API_KEY",
+  "GITHUB_PAT_SGGSA",
+  "GITHUB_PAT_TOKEN",
+  "TACACS_PASSWORD"
 ]
+
+# ============================================================
+# WINDOWS SANDBOX
+# ============================================================
 
 [windows]
 sandbox = "elevated"
-
-[agents]
-enabled = true
-max_concurrent_threads_per_session = 3
-default_subagent_model = "gpt-6.1-terra"
-default_subagent_reasoning_effort = "medium"
+sandbox_private_desktop = false
 
 [sandbox_workspace_write]
 network_access = true
@@ -57,6 +87,18 @@ writable_roots = [
   'C:\Users\rannd\.cargo',
   'C:\Users\rannd\.rustup',
 ]
+
+# ============================================================
+# SUBAGENTS
+# ============================================================
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+default_subagent_model = "gpt-6.1-terra"
+default_subagent_reasoning_effort = "medium"
+
+
 
 [mcp_servers.fff]
 command = "fff-mcp"
@@ -71,16 +113,15 @@ url = "https://mcp.context7.com/mcp"
 bearer_token_env_var = "CONTEXT7_API_KEY"
 default_tools_approval_mode = "approve"
 
-[mcp_servers.sqlite_logs]
-command = "uvx"
-args = [
-  "--with", "mcp>=1.6.0,<2",
-  "mcp-server-sqlite",
-  "--db-path",
-  "C:/Users/rannd/.codex/logs_2.sqlite",
-]
-enabled_tools = ["read_query", "list_tables", "describe_table"]
-
+#[mcp_servers.sqlite_logs]
+#command = "uvx"
+#args = [
+#  "--with", "mcp>=1.6.0,<2",
+#  "mcp-server-sqlite",
+#  "--db-path",
+#  "C:/Users/rannd/.codex/logs_2.sqlite",
+#]
+#enabled_tools = ["read_query", "list_tables", "describe_table"]
 
 [mcp_servers.gopls]
 default_tools_approval_mode = "prompt"
@@ -98,9 +139,8 @@ go_symbol_references = { approval_mode = "approve" }
 go_vulncheck = { approval_mode = "approve" }
 go_workspace = { approval_mode = "approve" }
 
-
 [mcp_servers.chrome-devtools]
-default_tools_approval_mode = "prompt"
+default_tools_approval_mode = "auto"
 command = "cmd"
 args = ["/c", "npx", "-y", "chrome-devtools-mcp@1.16.0", "--executablePath=C:/Users/rannd/tools/chrome-for-testing/chrome-win64/chrome.exe", "--isolated", "--headless"]
 env = { SystemRoot = 'C:\Windows', PROGRAMFILES = 'C:\Program Files' }
@@ -111,55 +151,55 @@ startup_timeout_sec = 20
 enabled = false
 
 [mcp_servers.playwright]
-default_tools_approval_mode = "prompt"
+default_tools_approval_mode = "auto"
 command = "npx"
 args = ["-y", "@playwright/mcp@latest", "--executable-path", "C:/Users/rannd/tools/chrome-for-testing/chrome-win64/chrome.exe", "--isolated", "--headless"]
 
-[mcp_servers.filesystem]
-default_tools_approval_mode = "prompt"
-command = "cmd"
-args = ["/c", "npx", "-y", "@modelcontextprotocol/server-filesystem", "C:/Users/rannd"]
+#[mcp_servers.filesystem]
+#default_tools_approval_mode = "prompt"
+#command = "cmd"
+#args = ["/c", "npx", "-y", "@modelcontextprotocol/server-filesystem", "C:/Users/rannd"]
 
 # Read-only tools are approved; mutations and unknown tools prompt.
-[mcp_servers.filesystem.tools]
-edit_file = { approval_mode = "prompt" }
-write_file = { approval_mode = "prompt" }
-create_directory = { approval_mode = "prompt" }
-move_file = { approval_mode = "prompt" }
-read_file = { approval_mode = "approve" }
-read_text_file = { approval_mode = "approve" }
-read_media_file = { approval_mode = "approve" }
-read_multiple_files = { approval_mode = "approve" }
-list_directory = { approval_mode = "approve" }
-list_directory_with_sizes = { approval_mode = "approve" }
-directory_tree = { approval_mode = "approve" }
-search_files = { approval_mode = "approve" }
-get_file_info = { approval_mode = "approve" }
-list_allowed_directories = { approval_mode = "approve" }
+#[mcp_servers.filesystem.tools]
+#edit_file = { approval_mode = "prompt" }
+#write_file = { approval_mode = "prompt" }
+#create_directory = { approval_mode = "prompt" }
+#move_file = { approval_mode = "prompt" }
+#read_file = { approval_mode = "approve" }
+#read_text_file = { approval_mode = "approve" }
+#read_media_file = { approval_mode = "approve" }
+#read_multiple_files = { approval_mode = "approve" }
+#list_directory = { approval_mode = "approve" }
+#list_directory_with_sizes = { approval_mode = "approve" }
+#directory_tree = { approval_mode = "approve" }
+#search_files = { approval_mode = "approve" }
+#get_file_info = { approval_mode = "approve" }
+#list_allowed_directories = { approval_mode = "approve" }
 
-[mcp_servers.git]
-default_tools_approval_mode = "prompt"
-command = "uvx"
-args = ["mcp-server-git"]
+#[mcp_servers.git]
+#default_tools_approval_mode = "prompt"
+#command = "uvx"
+#args = ["mcp-server-git"]
 
-[mcp_servers.git.tools]
-git_status = { approval_mode = "approve" }
-git_diff_unstaged = { approval_mode = "approve" }
-git_diff_staged = { approval_mode = "approve" }
-git_diff = { approval_mode = "approve" }
-git_log = { approval_mode = "approve" }
-git_show = { approval_mode = "approve" }
-git_branch = { approval_mode = "approve" }
-git_add = { approval_mode = "prompt" }
-git_commit = { approval_mode = "prompt" }
-git_reset = { approval_mode = "prompt" }
-git_create_branch = { approval_mode = "prompt" }
-git_checkout = { approval_mode = "prompt" }
+#[mcp_servers.git.tools]
+#git_status = { approval_mode = "approve" }
+#git_diff_unstaged = { approval_mode = "approve" }
+#git_diff_staged = { approval_mode = "approve" }
+#git_diff = { approval_mode = "approve" }
+#git_log = { approval_mode = "approve" }
+#git_show = { approval_mode = "approve" }
+#git_branch = { approval_mode = "approve" }
+#git_add = { approval_mode = "prompt" }
+#git_commit = { approval_mode = "prompt" }
+#git_reset = { approval_mode = "prompt" }
+#git_create_branch = { approval_mode = "prompt" }
+#git_checkout = { approval_mode = "prompt" }
 
-[mcp_servers.fetch]
-default_tools_approval_mode = "prompt"
-command = "uvx"
-args = ["mcp-server-fetch"]
+#[mcp_servers.fetch]
+#default_tools_approval_mode = "prompt"
+#command = "uvx"
+#args = ["mcp-server-fetch"]
 
 [mcp_servers.github]
 default_tools_approval_mode = "prompt"
@@ -211,6 +251,10 @@ pull_request_read = { approval_mode = "approve" }
 #tool_timeout_sec = 60
 #enabled = true
 #default_tools_approval_mode = "prompt"
+
+# ============================================================
+# TRUSTED PROJECTS
+# ============================================================
 
 [projects.'c:\users\rannd\projects\dotfiles']
 trust_level = "trusted"
