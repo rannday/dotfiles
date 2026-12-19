@@ -157,7 +157,6 @@ args = [
   "--toolsets=default,actions,code_security,dependabot,secret_protection",
   "--exclude-tools=delete_file,delete_repository"
 ]
-bearer_token_env_var = "GITHUB_PAT_TOKEN"
 
 [mcp_servers.github.http_headers]
 X-MCP-Toolsets = "context,repos,issues,pull_requests,users,actions"
