@@ -12,7 +12,8 @@ web_search = "cached"
 # EXECUTION AND APPROVALS
 # ============================================================
 
-sandbox_mode = "workspace-write"
+#sandbox_mode = "workspace-write"
+default_permissions = "edit"
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
 developer_instructions = """
@@ -67,13 +68,24 @@ exclude = [
 [windows]
 sandbox = "elevated"
 
-[sandbox_workspace_write]
-network_access = true
-writable_roots = [
-  'C:\Users\rannd\AppData\Local\go-build',
-  'C:\Users\rannd\go\tmp',
-  'C:\Users\rannd\go\pkg\mod'
-]
+[permissions.edit]
+extends = ":workspace"
+
+[permissions.edit.filesystem]
+'C:\Users\rannd\AppData\Local\go-build' = "write"
+'C:\Users\rannd\go\tmp' = "write"
+'C:\Users\rannd\go\pkg\mod' = "write"
+
+[permissions.edit.network]
+enabled = true
+
+#[sandbox_workspace_write]
+#network_access = true
+#writable_roots = [
+#  'C:\Users\rannd\AppData\Local\go-build',
+#  'C:\Users\rannd\go\tmp',
+#  'C:\Users\rannd\go\pkg\mod'
+#]
 
 # ============================================================
 # SUBAGENTS
