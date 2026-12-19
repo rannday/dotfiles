@@ -61,7 +61,7 @@ function Invoke-caveman
 {
   Write-Log 'Setting up caveman'
 
-  Install-Caveman -Agent grok
+  #Install-Caveman -Agent grok
   Install-Caveman -Agent codex
 
   Write-Log 'Caveman setup complete' 'Success'
