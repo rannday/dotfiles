@@ -12,11 +12,11 @@
 [commit]
   gpgsign = true
 
-[includeIf "gitdir:~/Projects/"]
-    path = ~/.gitconfig-projects
+[includeIf "gitdir/i:~/Projects/"]
+  path = ~/.gitconfig-projects
 
-[includeIf "gitdir:~/Projects/work/"]
+[includeIf "gitdir/i:~/Projects/work/"]
   path = ~/.gitconfig-work
 
-[includeIf "gitdir:~/Projects/varda/"]
+[includeIf "gitdir/i:~/Projects/varda/"]
   path = ~/.gitconfig-varda

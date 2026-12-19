@@ -21,7 +21,7 @@ function Main
   }
 
   Assert-Winget
-  #Update-WingetSources
+  Update-WingetSources
 
   Invoke-DotfilesModule shell
   Invoke-DotfilesModule bat

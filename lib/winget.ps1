@@ -28,7 +28,7 @@ function Install-WingetPackage
     [string]$Command
   )
 
-  Assert-Winget
+  #Assert-Winget
 
   if ($Command -and (Get-Command $Command -ErrorAction SilentlyContinue))
   {
@@ -69,7 +69,7 @@ function Update-WingetPackage
     [string]$Name = $Id
   )
 
-  Assert-Winget
+  #Assert-Winget
 
   Write-Log "Upgrading package: $Name"
 
