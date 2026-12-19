@@ -66,7 +66,6 @@ function update {
   # Winget
   if (Get-Command winget -ErrorAction SilentlyContinue) {
     $wingetIds = @(
-      'ArtCraft.CraftLauncher'
       'Balena.Etcher'
       'sharkdp.bat'
       'Bitwarden.Bitwarden'
@@ -76,6 +75,8 @@ function update {
       'ArtCraft.FigCraft'
       'Git.Git'
       'GitHub.cli'
+      'GitHub.GitHubDesktop'
+      'GitHub.github-mcp-server'
       'GoLang.Go'
       'Google.Chrome'
       'Insecure.Nmap'
@@ -83,7 +84,7 @@ function update {
       'JackieLiu.NotepadsApp'
       'ArtCraft.PdfCraft'
       'ArtCraft.PhotoCraft'
-      'PostgreSQL.PostgreSQL.17'
+      'PostgreSQL.PostgreSQL.18'
       'Microsoft.PowerShell'
       'Google.Protobuf'
       'PuTTY.PuTTY'
