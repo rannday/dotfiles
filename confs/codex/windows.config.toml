@@ -68,6 +68,9 @@ exclude = [
 [windows]
 sandbox = "elevated"
 
+[sandbox_workspace_write]
+network_access = true
+
 [permissions.edit]
 extends = ":workspace"
 
@@ -157,10 +160,6 @@ args = [
   "--toolsets=default,actions,code_security,dependabot,secret_protection",
   "--exclude-tools=delete_file,delete_repository"
 ]
-
-[mcp_servers.github.http_headers]
-X-MCP-Toolsets = "context,repos,issues,pull_requests,users,actions"
-X-MCP-Exclude-Tools = "merge_pull_request,delete_repository,delete_file,push_files,create_or_update_file,create_branch,create_repository,fork_repository,update_pull_request_branch,actions_run_trigger"
 
 [mcp_servers.github.tools]
 get_commit = { approval_mode = "approve" }
