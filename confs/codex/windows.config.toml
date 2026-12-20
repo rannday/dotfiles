@@ -2,7 +2,7 @@
 # MODEL
 # ============================================================
 
-model = "gpt-6.2-sol"
+model = "gpt-6.1-terra"
 model_reasoning_effort = "medium"
 model_verbosity = "low"
 personality = "pragmatic"
@@ -37,6 +37,7 @@ hide_rate_limit_model_nudge = true
 [features]
 fast_mode = false
 memories = true
+#prefer_mxc = true
 
 # ============================================================
 # SHELL ENVIRONMENT
@@ -56,8 +57,7 @@ exclude = [
   "COG_DB_CMDHCP2",
   "COG_DB_FTTHDHCP",
   "CONTEXT7_API_KEY",
-  "GITHUB_PAT_SGGSA",
-  "GITHUB_PAT_TOKEN",
+  "GITHUB_PERSONAL_ACCESS_TOKEN",
   "TACACS_PASSWORD"
 ]
 
@@ -247,56 +247,3 @@ trust_level = "trusted"
 
 [projects.'c:\users\rannd\projects\work\panos-backups']
 trust_level = "trusted"
-
-[desktop]
-open-link-in-target-preference = "external-browser"
-open-local-url-in-target-preference = "external-browser"
-"browser-family-enabled:chrome" = false
-
-[plugins."chrome-devtools-mcp@chrome-devtools-plugins".mcp_servers.chrome-devtools]
-enabled = false
-
-[plugins."documents@openai-primary-runtime"]
-enabled = true
-
-[plugins."pdf@openai-primary-runtime"]
-enabled = true
-
-[plugins."spreadsheets@openai-primary-runtime"]
-enabled = false
-
-[plugins."presentations@openai-primary-runtime"]
-enabled = false
-
-[plugins."template-creator@openai-primary-runtime"]
-enabled = true
-
-[plugins."browser@openai-bundled"]
-enabled = false
-
-[plugins."unified-computer-use@openai-bundled"]
-enabled = true
-
-[plugins."computer-use@openai-bundled"]
-enabled = false
-
-[plugins."plan@openai-bundled"]
-enabled = true
-
-[plugins."visualize@openai-bundled"]
-enabled = true
-
-[apps.connector_openai_codex_document_control]
-enabled = true
-
-[apps.connector_openai_chatgpt_pets]
-enabled = false
-
-[apps.connector_openai_hotline]
-enabled = false
-
-[apps.connector_openai_pages]
-enabled = false
-
-[apps.connector_openai_automations]
-enabled = false
