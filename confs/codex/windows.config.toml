@@ -47,6 +47,8 @@ memories = true
 inherit = "all"
 ignore_default_excludes = false
 exclude = [
+  "GIT_CONFIG_COUNT",
+  "GIT_CONFIG_VALUE_*",
   "ABUSEIPDB_API_KEY",
   "CABLE_SNMP_COMMUNITY",
   "CMTS_SNMP_COMMUNITY",
