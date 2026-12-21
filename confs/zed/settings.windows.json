@@ -5,7 +5,7 @@
       "program": "pwsh.exe"
     }
   },
-  "disable_ai": false,
+  "disable_ai": true,
   "vim_mode": false,
   "buffer_font_family": "Fira Code",
   "buffer_font_size": 15,
