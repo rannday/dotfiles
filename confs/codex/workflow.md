@@ -2,6 +2,8 @@
 
 Consult only the sections relevant to the current task. Follow global and repository-specific AGENTS.md instructions. Project-specific workflows take precedence.
 
+MCP availability varies by platform and project. Use the configured tools available in the current session and suitable CLI, native, or official documentation alternatives when a server is unavailable.
+
 ## Git
 
 - Use native Git for local repository operations and GitHub MCP or `gh` for remote repository operations.
@@ -29,7 +31,7 @@ Use worktrees when independent checkout, branch, index, or build state provides 
 
 ## Go
 
-Use gopls when semantic analysis provides meaningful value, particularly for:
+Use gopls when available and semantic analysis provides meaningful value, particularly for:
 
 - Workspace and package discovery.
 - Symbol references and dependency analysis.
@@ -48,7 +50,7 @@ Use native tools, focused searches, and standard Go commands when they are simpl
 
 ## Browser testing
 
-Use Playwright for browser interaction and functional validation. Use Chrome DevTools for browser diagnostics, accessibility, performance, network inspection, and runtime debugging.
+Use available browser tools for interaction and functional validation. Prefer Playwright when available, and Chrome DevTools for diagnostics, accessibility, performance, network inspection, and runtime debugging when available. Use existing project tests or other suitable browser tools as alternatives.
 
 - Use the configured Chrome for Testing executable when available.
 - Prefer isolated browser profiles and headless execution.

@@ -11,7 +11,7 @@
 
 ## Tools
 
-Choose the most effective available tool. Tool preferences are not mandatory execution paths.
+Choose the most effective available tool. MCP servers may be configured per project; do not assume a listed server is available. Tool preferences are not mandatory execution paths.
 
 | Work | Preferred tool |
 |---|---|
@@ -30,7 +30,7 @@ Choose the most effective available tool. Tool preferences are not mandatory exe
 - Prefer semantic analysis for references, renames, and refactoring where correctness matters.
 - Use shell commands, scripts, compilers, formatters, and project tooling as appropriate.
 - Use Python for data processing, automation, and tasks where it provides a practical advantage.
-- Fall back to available alternatives when a tool fails. Report failures only when they affect results, validation, or require user action.
+- Fall back to available alternatives when a tool is unavailable or fails. Report limitations when they affect results, validation, or require user action.
 - Tool selection does not override authorization, sandbox restrictions, or secret protection.
 
 ## Git
