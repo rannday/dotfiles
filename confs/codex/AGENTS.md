@@ -17,13 +17,9 @@ Choose the most effective available tool. MCP servers may be configured per proj
 |---|---|
 | Repository search and discovery | fff, rg |
 | File inspection and editing | Native file and patch tools |
-| Go semantic analysis and refactoring | gopls |
 | Local Git operations | Git CLI |
-| Remote repositories, issues, PRs, checks | GitHub MCP or gh |
 | OpenAI and Codex documentation | openaiDeveloperDocs |
 | Library and framework documentation | Context7 or official documentation |
-| Browser interaction and UI validation | Playwright |
-| Browser debugging and performance | Chrome DevTools |
 
 - Use focused searches and read relevant context. Expand discovery when necessary.
 - Use native tools when they are simpler, more reliable, or better suited to the operation.
@@ -53,11 +49,6 @@ Choose the most effective available tool. MCP servers may be configured per proj
 - Obtain authorization before adding project dependencies, installing system software, modifying host configuration, or changing production systems.
 
 ### Browser testing
-
-Use Chrome for Testing when available:
-
-- Windows: `~/tools/chrome-for-testing/chrome-win64/chrome.exe`
-- Linux: `~/tools/chrome-for-testing/chrome-linux/chrome`
 
 Use isolated browser profiles and headless execution by default. Use a visible browser when requested or necessary for validation. Never interfere with the user's personal browser profile.
 

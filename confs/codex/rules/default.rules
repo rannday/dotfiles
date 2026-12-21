@@ -43,9 +43,3 @@ prefix_rule(
     pattern = ["npm", "publish"],
     decision = "prompt",
 )
-
-# GitHub repository deletion
-prefix_rule(
-    pattern = ["gh", "repo", "delete"],
-    decision = "prompt",
-)

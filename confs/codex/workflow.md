@@ -6,7 +6,7 @@ MCP availability varies by platform and project. Use the configured tools availa
 
 ## Git
 
-- Use native Git for local repository operations and GitHub MCP or `gh` for remote repository operations.
+- Use native Git for local repository operations.
 - Establish the repository root, branch, HEAD, and working-tree status when relevant.
 - Preserve pre-existing staged, unstaged, and untracked work.
 - Keep baseline observations in task context rather than generating unnecessary files or snapshots.
@@ -31,14 +31,7 @@ Use worktrees when independent checkout, branch, index, or build state provides 
 
 ## Go
 
-Use gopls when available and semantic analysis provides meaningful value, particularly for:
-
-- Workspace and package discovery.
-- Symbol references and dependency analysis.
-- Cross-package changes and semantic renames.
-- Diagnostics and vulnerability analysis.
-
-Use native tools, focused searches, and standard Go commands when they are simpler or more effective.
+Use appropriate semantic analysis, focused searches, and standard Go commands.
 
 - Follow existing package structure, conventions, and test patterns.
 - Format changed Go files.
@@ -46,13 +39,11 @@ Use native tools, focused searches, and standard Go commands when they are simpl
 - Expand validation for shared contracts, concurrency-sensitive changes, module changes, or broad refactoring.
 - Use race detection, benchmarks, and vulnerability checks when relevant to the change.
 - Prefer existing repository validation commands over introducing additional tooling.
-- Do not require a fixed sequence of gopls calls for routine changes.
 
 ## Browser testing
 
-Use available browser tools for interaction and functional validation. Prefer Playwright when available, and Chrome DevTools for diagnostics, accessibility, performance, network inspection, and runtime debugging when available. Use existing project tests or other suitable browser tools as alternatives.
+Use available browser tools for interaction and functional validation, alongside existing project tests.
 
-- Use the configured Chrome for Testing executable when available.
 - Prefer isolated browser profiles and headless execution.
 - Use visible browser sessions when requested or necessary for validation.
 - Never interfere with personal browser profiles.

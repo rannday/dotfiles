@@ -76,7 +76,6 @@ function update {
       'Git.Git'
       'GitHub.cli'
       'GitHub.GitHubDesktop'
-      'GitHub.github-mcp-server'
       'GoLang.Go'
       'Google.Chrome'
       'Insecure.Nmap'

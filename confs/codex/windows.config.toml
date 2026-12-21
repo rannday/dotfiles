@@ -60,6 +60,8 @@ exclude = [
   "COG_DB_FTTHDHCP",
   "CONTEXT7_API_KEY",
   "GITHUB_PERSONAL_ACCESS_TOKEN",
+  "GITHUB_PAT_SGGSA",
+  "GITHUB_PAT",
   "TACACS_PASSWORD"
 ]
 
@@ -129,82 +131,6 @@ command = "npx"
 args = ["-y", "@upstash/context7-mcp", "--api-key", "CONTEXT7_API_KEY"]
 startup_timeout_sec = 20
 default_tools_approval_mode = "approve"
-
-#[mcp_servers.context7]
-#url = "https://mcp.context7.com/mcp"
-#bearer_token_env_var = "CONTEXT7_API_KEY"
-#default_tools_approval_mode = "approve"
-
-#[mcp_servers.gopls]
-#default_tools_approval_mode = "prompt"
-#command = "gopls"
-#args = ["mcp"]
-#startup_timeout_sec = 90
-
-#[mcp_servers.gopls.tools]
-#go_diagnostics = { approval_mode = "approve" }
-#go_file_context = { approval_mode = "approve" }
-#go_package_api = { approval_mode = "approve" }
-#go_search = { approval_mode = "approve" }
-#go_symbol_references = { approval_mode = "approve" }
-#go_vulncheck = { approval_mode = "approve" }
-#go_workspace = { approval_mode = "approve" }
-
-#[mcp_servers.rust-analyzer]
-#default_tools_approval_mode = "prompt"
-#command = "rust-analyzer-mcp"
-#args = []
-#startup_timeout_sec = 90
-
-#[mcp_servers.chrome-devtools]
-#default_tools_approval_mode = "auto"
-#command = "cmd"
-#args = ["/c", "npx", "-y", "chrome-devtools-mcp@1.16.0", "--executablePath=C:/Users/rannd/tools/chrome-for-testing/chrome-win64/chrome.exe", "--isolated", "--headless"]
-#env = { SystemRoot = 'C:\Windows', PROGRAMFILES = 'C:\Program Files' }
-#startup_timeout_sec = 20
-
-#[mcp_servers.playwright]
-#default_tools_approval_mode = "auto"
-#command = "npx"
-#args = ["-y", "@playwright/mcp@latest", "--executable-path", "C:/Users/rannd/tools/chrome-for-testing/chrome-win64/chrome.exe", "--isolated", "--headless"]
-
-#[mcp_servers.github]
-#default_tools_approval_mode = "auto"
-#command = "github-mcp-server.exe"
-#args = [
-#  "stdio",
-#  "--toolsets=default,actions,code_security,dependabot,secret_protection",
-#  "--exclude-tools=delete_file,delete_repository"
-#]
-
-#[mcp_servers.github.tools]
-#get_commit = { approval_mode = "approve" }
-#get_file_contents = { approval_mode = "approve" }
-#get_job_logs = { approval_mode = "approve" }
-#get_label = { approval_mode = "approve" }
-#get_latest_release = { approval_mode = "approve" }
-#get_me = { approval_mode = "approve" }
-#get_release_by_tag = { approval_mode = "approve" }
-#get_tag = { approval_mode = "approve" }
-#get_team_members = { approval_mode = "approve" }
-#get_teams = { approval_mode = "approve" }
-#list_branches = { approval_mode = "approve" }
-#list_commits = { approval_mode = "approve" }
-#list_issue_fields = { approval_mode = "approve" }
-#list_issue_types = { approval_mode = "approve" }
-#list_issues = { approval_mode = "approve" }
-#list_pull_requests = { approval_mode = "approve" }
-#list_releases = { approval_mode = "approve" }
-#list_repository_collaborators = { approval_mode = "approve" }
-#list_tags = { approval_mode = "approve" }
-#search_code = { approval_mode = "approve" }
-#search_commits = { approval_mode = "approve" }
-#search_issues = { approval_mode = "approve" }
-#search_pull_requests = { approval_mode = "approve" }
-#search_repositories = { approval_mode = "approve" }
-#search_users = { approval_mode = "approve" }
-#issue_read = { approval_mode = "approve" }
-#pull_request_read = { approval_mode = "approve" }
 
 # ============================================================
 # TRUSTED PROJECTS

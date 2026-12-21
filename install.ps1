@@ -31,7 +31,6 @@ function Main
   Invoke-DotfilesModule node
   Invoke-DotfilesModule uv
   Invoke-DotfilesModule docker
-  Invoke-DotfilesModule chrome
   Invoke-DotfilesModule codex
   #Invoke-DotfilesModule grok
   Invoke-DotfilesModule caveman

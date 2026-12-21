@@ -44,7 +44,6 @@ main() {
   run_module node
   run_module uv
   run_module docker
-  run_module chrome
   run_module codex
   # run_module grok
   run_module caveman
