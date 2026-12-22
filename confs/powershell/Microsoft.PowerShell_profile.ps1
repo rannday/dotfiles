@@ -3,6 +3,15 @@ starship init powershell | Invoke-Expression
 function update {
   $failed = $false
 
+  # rust
+  if (Get-Command rustc -ErrorAction SilentlyContinue) {
+    Write-Host "Updating rust..." -ForegroundColor Cyan
+    rustup update
+
+  } else {
+    Write-Warning "rust not found; skipping ..."
+    $failed = $true
+  }
 
   # fff-mcp
   if (Get-Command fff-mcp -ErrorAction SilentlyContinue) {
